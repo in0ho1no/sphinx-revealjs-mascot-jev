@@ -335,7 +335,7 @@ class MascotJevServer(ThreadingHTTPServer):
     """`mascot-jev` の HTTP サーバー。"""
 
     # Windows では、SO_REUSEADDR を付けると、SO_REUSEADDR 付きで待ち受けている別のサーバーと同じポートに bind できてしまうため付けない。
-    # Linux・macOS では、付けないと TIME_WAIT の接続が残る間は再起動できないため付ける（根拠は docs/records.md）
+    # Linux・macOS では、付けないと TIME_WAIT の接続が残る間は再起動できないため付ける（根拠は docs/records.md#no-reuseaddr-on-windows）
     allow_reuse_address = sys.platform != 'win32'
 
     def __init__(self, port: int, html_dir: Path, client_config: ClientConfig, jev_settings: evaluator.JevSettings) -> None:

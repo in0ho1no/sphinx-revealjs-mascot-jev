@@ -86,5 +86,7 @@ revealjs_mascot_idle_timeout = 75
 
 ## ドキュメント
 
-- [仕様書](docs/jev_mascot_spec.md)
-- [判断と検証の記録](docs/records.md)
+この README は、導入と使い方の案内です。動作の細かい決まりと、その根拠は次の文書にあります。
+
+- [仕様書](docs/jev_mascot_spec.md)：`mascot-jev` がどう動くべきかを定めた正本です。動作を変えるときは、まずここを直します。
+- [判断と検証の記録](docs/records.md)：仕様の値や方式を、なぜそう決めたかの記録です。計測の結果や、採用しなかった選択肢も残しています。
