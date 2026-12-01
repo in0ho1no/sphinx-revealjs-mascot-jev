@@ -24,6 +24,32 @@
 - **ローカル配信・中継サーバー（Python）**: ビルド済み HTML ディレクトリの静的ファイル配信、対象 HTML へのクライアントスクリプト自動注入、および `/__mascot_jev__/decide` から Jev API への判定中継を担う。
 - **注入クライアント（`client.js` / `client.css`）**: ブラウザ上で音声テキストの蓄積・発話の区切り（確定結果・無音）の検出・クールタイム管理を行い、判定結果を受け取って `window.RevealMascot.trigger(action)` を呼び出す。
 
+発話に応じてマスコットが反応するまでの流れを、次の図に示す。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant speech as 音声認識サービス<br>（ブラウザが利用）
+    box ブラウザ
+        participant client as 注入クライアント<br>（client.js）
+        participant mascot as mascot.js
+    end
+    participant server as ローカル配信・<br>中継サーバー
+    participant jev as TypeSafe AI Jev<br>（または互換サーバー）
+
+    server->>client: スライドを配信（client.js を注入）
+    loop マイク ON の間
+        client->>speech: マイク音声
+        speech-->>client: 認識結果
+        Note over client: 発話の区切りを検出
+        client->>server: POST /__mascot_jev__/decide
+        server->>jev: POST /v1/systemone
+        jev-->>server: 判定結果
+        server-->>client: action
+        client->>mascot: trigger(action)
+    end
+```
+
 ### 3.2 CLI インターフェースと環境変数 <a id="cli-options"></a>
 
 起動コマンドの形式：`mascot-jev <html_dir> [options]`
