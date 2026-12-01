@@ -311,7 +311,7 @@ function createBrowser(options = {}) {
         });
     };
     if (mascot === "immediate") defineMascot();
-    // mascot.js は client.js より先に ready のリスナーを登録する（records.md）
+    // mascot.js は client.js より先に ready のリスナーを登録する（docs/records.md#mascot-v013-check）
     if (mascot === "on-ready") revealEvents.addEventListener("ready", defineMascot);
 
     vm.createContext(window);
