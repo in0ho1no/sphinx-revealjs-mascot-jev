@@ -1,1 +1,1 @@
-FROM semgrep/semgrep:1.188.0
+FROM semgrep/semgrep:1.189.0
